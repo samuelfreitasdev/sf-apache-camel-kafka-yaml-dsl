@@ -30,6 +30,17 @@ Early work. The consumer route is in place; the producer route is commented out,
 docker compose up -d
 ```
 
+Create the two topics before the first run: `test` carries the messages and `test-idempotent` stores the ids already
+seen.
+
+```bash
+docker exec kafka kafka-topics --bootstrap-server localhost:9092 --create --topic test
+```
+
+```bash
+docker exec kafka kafka-topics --bootstrap-server localhost:9092 --create --topic test-idempotent
+```
+
 ```bash
 ./gradlew bootRun
 ```

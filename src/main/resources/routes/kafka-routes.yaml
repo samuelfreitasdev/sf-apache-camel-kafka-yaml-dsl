@@ -2,7 +2,7 @@
     - name: kafkaIdempotentRepository
       type: org.apache.camel.processor.idempotent.kafka.KafkaIdempotentRepository
       constructors:
-        0: test
+        0: test-idempotent
         1: localhost:9092
 
 #- route:
