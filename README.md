@@ -15,7 +15,7 @@ The route is in `src/main/resources/routes/kafka-routes.yaml`. It uses Camel's i
 
 ## Stack
 
-Kotlin, Java 21, Spring Boot 3.5, Apache Camel 4.12, Kafka.
+Kotlin, Java 21, Spring Boot 4, Apache Camel 4.24, Kafka.
 
 ## Status
 
