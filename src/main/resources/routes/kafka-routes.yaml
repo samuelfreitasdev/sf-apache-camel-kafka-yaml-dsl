@@ -11,7 +11,7 @@
 #    from:
 #      uri: "timer://foo?fixedRate=true&period=1000"
 #      steps:
-#        - set-header:
+#        - setHeader:
 #            name: "id"
 #            simple: "${date:now:yyyyMMddHHmmssSSS}-${random(1000)}"
 #        - log: "PRODUCING ID: ${header.id} ${body}"
@@ -23,9 +23,9 @@
     from:
       uri: "kafka:test?brokers=localhost:9092"
       steps:
-        - idempotent-consumer:
-            idempotent-repository: "kafkaIdempotentRepository"
+        - idempotentConsumer:
+            idempotentRepository: "kafkaIdempotentRepository"
             simple: "${header.id}"
-            skip-duplicate: true
+            skipDuplicate: true
         - log: "CONSUMER  ${body}"
 
