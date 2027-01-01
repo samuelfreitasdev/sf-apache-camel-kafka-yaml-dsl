@@ -3,13 +3,13 @@
       type: org.apache.camel.processor.idempotent.kafka.KafkaIdempotentRepository
       constructors:
         0: test-idempotent
-        1: localhost:9092
+        1: "{{spring.kafka.bootstrap-servers}}"
 
 - route:
     id: "kafka-consumer"
     description: "Route to consume messages from Kafka"
     from:
-      uri: "kafka:test?brokers=localhost:9092"
+      uri: "kafka:test"
       steps:
         - idempotentConsumer:
             idempotentRepository: "kafkaIdempotentRepository"
