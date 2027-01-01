@@ -5,5 +5,4 @@ import org.springframework.stereotype.Component
 
 @Component
 @org.apache.camel.spi.annotations.Component("kafkaIdempotentRepository")
-class IdempotentRepository: KafkaIdempotentRepository() {
-}
+class IdempotentRepository : KafkaIdempotentRepository()

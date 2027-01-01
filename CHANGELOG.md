@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- GitHub Actions workflow that builds and tests against a Kafka service
 - Hexagonal Architecture implementation with clear layer separation:
   - Domain layer with core models and ports
   - Application layer with use cases
