@@ -3,25 +3,13 @@
       type: org.apache.camel.processor.idempotent.kafka.KafkaIdempotentRepository
       constructors:
         0: test-idempotent
-        1: localhost:9092
-
-#- route:
-#    id: "kafka-publisher"
-#    description: "Route to publish messages to Kafka"
-#    from:
-#      uri: "timer://foo?fixedRate=true&period=1000"
-#      steps:
-#        - setHeader:
-#            name: "id"
-#            simple: "${date:now:yyyyMMddHHmmssSSS}-${random(1000)}"
-#        - log: "PRODUCING ID: ${header.id} ${body}"
-#        - to: "kafka:test?brokers=localhost:9092"
+        1: "{{spring.kafka.bootstrap-servers}}"
 
 - route:
     id: "kafka-consumer"
     description: "Route to consume messages from Kafka"
     from:
-      uri: "kafka:test?brokers=localhost:9092"
+      uri: "kafka:test"
       steps:
         - idempotentConsumer:
             idempotentRepository: "kafkaIdempotentRepository"
