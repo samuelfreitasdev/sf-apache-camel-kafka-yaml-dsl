@@ -19,12 +19,11 @@ Kotlin, Java 21, Spring Boot 4, Apache Camel 4.24, Kafka.
 
 ## Status
 
-Early work. The consumer route is in place; the producer route is commented out, and the hexagonal layers
-(domain, application, infrastructure) are only a skeleton.
+Early work. Only the consumer route exists.
 
 ## Run
 
-`compose.yaml` starts Kafka, a schema registry, Kafka UI (port 9090) and MongoDB.
+`compose.yaml` starts Kafka, a schema registry and Kafka UI (port 9090).
 
 ```bash
 docker compose up -d
