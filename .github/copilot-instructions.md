@@ -6,17 +6,9 @@ These are the project-specific development guidelines for GitHub Copilot Code Ag
 
 ## 1. Architecture
 
-- **Hexagonal Architecture (Ports & Adapters):**
-    - Structure the project following Hexagonal Architecture principles.
-    - Separate clearly the following layers:
-        - **Domain:** Core business rules and models.
-        - **Application:** Use cases and service orchestration.
-        - **Infrastructure:** Frameworks, databases, messaging, etc.
-        - **External Interfaces:** Controllers, APIs, CLI, UI.
-    - **Domain layer must not depend on any external libraries or frameworks.**
-    - Use **interfaces (ports)** in domain/application layers.
-    - Infrastructure implements these interfaces as **adapters**.
-    - **Dependencies are inverted**: domain and application layers must never depend on infrastructure.
+- This is a small study of Apache Camel routes. Keep it simple: do not add layers, ports or adapters that no route uses.
+- Define routes in the YAML DSL, under `src/main/resources/routes/`.
+- Take addresses and other settings from the application configuration; do not hard-code them in routes.
 
 ---
 
@@ -34,14 +26,9 @@ These are the project-specific development guidelines for GitHub Copilot Code Ag
 
 ## 3. Testability
 
-- Ensure **isolated testability** of all components.
-- **Domain & Application layers:**
-    - Use **unit tests** only.
-    - Avoid external dependencies.
-- **Adapters & External Interfaces:**
-    - Use **integration tests**.
-- Use **mocks or stubs** to simulate external dependencies.
-- **Minimum recommended test coverage: 80%**.
+- Add or update tests with every change.
+- Check route behaviour with **integration tests** against a real Kafka broker (`localhost:9092`, as in CI).
+- Prefer tests that need no broker when only the route definition is being checked.
 
 ---
 
@@ -49,20 +36,13 @@ These are the project-specific development guidelines for GitHub Copilot Code Ag
 
 - Use idiomatic Kotlin:
     - `data class`, `sealed class`, `object`, `extension functions`, etc.
-- Follow Kotlin style conventions and organize packages by feature/module.
+- Follow Kotlin style conventions; `./gradlew spotlessApply` formats the code.
 - Use **constructor-based dependency injection** with Spring Boot.
-- Do **not** place business logic in:
-    - Controllers
-    - Infrastructure services
-- Centralize:
-    - **Validation** (e.g., using annotations or dedicated validators).
-    - **Error handling** (preferably with `@ControllerAdvice`).
 - Keep code:
     - **Clean**
     - **Modular**
     - **Single-responsibility**
 - Document:
-    - Public APIs (Swagger/OpenAPI recommended).
     - Complex logic within code via comments or KDoc.
 
 ---
