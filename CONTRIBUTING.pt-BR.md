@@ -19,7 +19,8 @@ depois:
 ./gradlew build
 ```
 
-Os testes precisam desse broker em `localhost:9092`.
+Os testes precisam desse broker em `localhost:9092`. Pare a aplicação antes de rodá-los: os dois leem o tópico `test`
+no mesmo grupo de consumo.
 
 ## Fazendo uma mudança
 

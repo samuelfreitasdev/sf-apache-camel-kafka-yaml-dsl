@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- The Kafka and Kafka UI healthchecks in `compose.yaml` used tools the images do not have
 - The YAML route and idempotent repository use `spring.kafka.bootstrap-servers` instead of `localhost:9092`
 
 ### Removed
+- Schema registry service from `compose.yaml` and route folders that did not exist from `application.yml`
 - Unused hexagonal skeleton (never released), the commented producer route, and the MongoDB, validation, resilience4j, coroutines, Jackson and timer dependencies
 
 ### Added
@@ -22,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test environment configuration with separate application-test.yml
 
 ### Changed
+- Pinned the Docker image versions in `compose.yaml`
 - Migrated from application.properties to application.yml
 
 ## [0.1.0] - 2025-06-01

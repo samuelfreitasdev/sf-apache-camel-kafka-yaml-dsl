@@ -25,7 +25,7 @@ Kotlin, Java 21, Spring Boot 4, Apache Camel 4.24, Kafka.
 
 ## Run
 
-You need JDK 21 and Docker. `compose.yaml` starts Kafka, a schema registry and Kafka UI (port 9090).
+You need JDK 21 and Docker. `compose.yaml` starts Kafka and Kafka UI (port 9090).
 
 ```bash
 docker compose up -d

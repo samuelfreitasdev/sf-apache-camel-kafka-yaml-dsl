@@ -7,7 +7,7 @@ spring:
 
 camel:
   main:
-    routes-include-pattern: classpath:camel/*,classpath:camel-template/*,classpath:camel-rest/*,routes/*.yaml
+    routes-include-pattern: classpath:routes/*.yaml
     context-reload-enabled: true
 
   component:

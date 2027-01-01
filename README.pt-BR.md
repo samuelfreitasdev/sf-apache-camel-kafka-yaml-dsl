@@ -25,7 +25,7 @@ Kotlin, Java 21, Spring Boot 4, Apache Camel 4.24, Kafka.
 
 ## Como rodar
 
-Você precisa de JDK 21 e Docker. O `compose.yaml` sobe o Kafka, um schema registry e o Kafka UI (porta 9090).
+Você precisa de JDK 21 e Docker. O `compose.yaml` sobe o Kafka e o Kafka UI (porta 9090).
 
 ```bash
 docker compose up -d
