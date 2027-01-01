@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The YAML route and idempotent repository use `spring.kafka.bootstrap-servers` instead of `localhost:9092`
+
 ### Added
 - GitHub Actions workflow that builds and tests against a Kafka service
 - Hexagonal Architecture implementation with clear layer separation:
