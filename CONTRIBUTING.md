@@ -18,7 +18,8 @@ Requirements: JDK 21 and Docker. Start Kafka and create the topics as described 
 ./gradlew build
 ```
 
-The tests need that broker on `localhost:9092`.
+The tests need that broker on `localhost:9092`. Stop the application before running them: both read `test` in the
+same consumer group.
 
 ## Making a change
 

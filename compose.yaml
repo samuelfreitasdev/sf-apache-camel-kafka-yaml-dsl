@@ -1,7 +1,7 @@
 services:
-      # REF: https://levelup.gitconnected.com/kraft-kafka-cluster-with-docker-e79a97d19f2c
+  # REF: https://levelup.gitconnected.com/kraft-kafka-cluster-with-docker-e79a97d19f2c
   kafka:
-    image: confluentinc/cp-kafka
+    image: confluentinc/cp-kafka:8.4.2
     container_name: kafka
     hostname: kafka
     ports:
@@ -23,43 +23,20 @@ services:
       KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
     restart: unless-stopped
     healthcheck:
-      test: [ "CMD", "nc", "-z", "localhost", "9092" ]
+      test: [ "CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092" ]
       start_period: 30s
-
-  schema-registry:
-    image: confluentinc/cp-schema-registry
-    hostname: schema-registry
-    container_name: schema-registry
-    ports:
-      - "8081:8081"
-    environment:
-      SCHEMA_REGISTRY_HOST_NAME: schema-registry
-      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: 'kafka:29092'
-      SCHEMA_REGISTRY_LISTENERS: 'http://0.0.0.0:8081'
-      SCHEMA_REGISTRY_ACCESS_CONTROL_ALLOW_METHODS: 'GET,POST,PUT,OPTIONS'
-      SCHEMA_REGISTRY_ACCESS_CONTROL_ALLOW_ORIGIN: '*'
-    depends_on:
-      - kafka
-    restart: unless-stopped
-    healthcheck:
-      test: "curl -f http://localhost:8081 || exit 1"
-      start_period: 1m
 
   kafka-ui:
     container_name: kafka-ui
-    image: provectuslabs/kafka-ui:latest
+    image: provectuslabs/kafka-ui:v0.7.2
     ports:
       - "9090:8080"
     depends_on:
       - kafka
-    #      - schema-registry
-    #    restart: unless-stopped
     healthcheck:
-      test: "curl -f http://localhost:9090 || exit 1"
+      test: "wget -q -O /dev/null http://localhost:8080/actuator/health || exit 1"
       start_period: 1m
     environment:
       DYNAMIC_CONFIG_ENABLED: 'true'
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
-#      KAFKA_CLUSTERS_0_METRICS_PORT: 9997
-#      KAFKA_CLUSTERS_0_SCHEMAREGISTRY: http://schema-registry:8081
